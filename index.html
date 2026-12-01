@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adilxan Kenesov — Flutter Developer</title>
+  <meta name="description" content="Adilxan Kenesov — Flutter developer. Android and iOS apps on Google Play and the App Store: Dart, BLoC, Clean Architecture, Firebase, Kotlin.">
+  <meta property="og:title" content="Adilxan Kenesov — Flutter Developer">
+  <meta property="og:description" content="Android and iOS apps on Google Play and the App Store. Dart · BLoC · Clean Architecture · Firebase · Kotlin.">
+  <meta property="og:image" content="assets/photo.jpg">
+  <link rel="icon" href="assets/photo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top">AK</a>
+      <nav class="links">
+        <a href="#apps" data-i="nav_apps"></a>
+        <a href="#projects" data-i="nav_projects"></a>
+        <a href="#experience" data-i="nav_exp"></a>
+        <a href="#contact" data-i="nav_contact"></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en">EN</button><button data-lang="uz">UZ</button><button data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <img class="avatar" src="assets/photo.jpg" alt="Adilxan Kenesov">
+      <div>
+        <p class="kicker" data-i="hero_kicker"></p>
+        <h1>Adilxan Kenesov</h1>
+        <p class="role">Flutter Developer</p>
+        <p class="lead" data-i="hero_lead"></p>
+        <div class="cta">
+          <a class="btn primary" id="resumeBtn" download data-i="hero_resume"></a>
+          <a class="btn" href="https://github.com/AdilxanKenesov" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/adilxan-kenesov-0660b127b/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="#contact" data-i="hero_contact"></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap stats" id="stats"></div>
+  </section>
+
+  <main>
+    <section class="sec" id="apps">
+      <div class="wrap">
+        <h2 data-i="apps_title"></h2>
+        <p class="sub" data-i="apps_sub"></p>
+        <div class="cards" id="appCards"></div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="projects">
+      <div class="wrap">
+        <h2 data-i="proj_title"></h2>
+        <p class="sub" data-i="proj_sub"></p>
+        <div class="grid3" id="projCards"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="skills">
+      <div class="wrap">
+        <h2 data-i="skills_title"></h2>
+        <div class="skills" id="skillList"></div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="experience">
+      <div class="wrap two">
+        <div>
+          <h2 data-i="exp_title"></h2>
+          <div class="timeline" id="expList"></div>
+        </div>
+        <div>
+          <h2 data-i="edu_title"></h2>
+          <div class="timeline" id="eduList"></div>
+          <h2 class="mt" data-i="awards_title"></h2>
+          <div class="awards" id="awardList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contact" id="contact">
+      <div class="wrap">
+        <h2 data-i="contact_title"></h2>
+        <p class="sub" data-i="contact_sub"></p>
+        <div class="contact-grid">
+          <a class="ci" href="mailto:adilxankenesov11@gmail.com"><span>Email</span>adilxankenesov11@gmail.com</a>
+          <a class="ci" href="https://t.me/KenesovAdilxan" target="_blank" rel="noopener"><span>Telegram</span>@KenesovAdilxan</a>
+          <a class="ci" href="https://github.com/AdilxanKenesov" target="_blank" rel="noopener"><span>GitHub</span>AdilxanKenesov</a>
+          <a class="ci" href="https://gitlab.com/adilxankenesov11" target="_blank" rel="noopener"><span>GitLab</span>adilxankenesov11</a>
+          <a class="ci" href="https://www.linkedin.com/in/adilxan-kenesov-0660b127b/" target="_blank" rel="noopener"><span>LinkedIn</span>Adilxan Kenesov</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap">© <span id="year"></span> Adilxan Kenesov · <span data-i="footer"></span></div></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
