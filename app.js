@@ -2,216 +2,340 @@ const PLAY = "https://play.google.com/store/apps/details?id=";
 const IOS = "https://apps.apple.com/uz/app/id";
 const GH = "https://github.com/AdilxanKenesov/";
 const GL = "https://gitlab.com/adilxankenesov11/";
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ---------- UI strings ----------
+function icon(name) {
+  if (name === "linkedin") {
+    return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4"/>' +
+      '<text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#151a33">in</text></svg>';
+  }
+  return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+}
+const storeIcon = { "Google Play": "googleplay", "App Store": "appstore", GitHub: "github", GitLab: "gitlab" };
+
+/* ---------------- copy ---------------- */
 const T = {
   en: {
-    nav_apps: "Apps", nav_projects: "Projects", nav_exp: "Experience", nav_contact: "Contact",
-    hero_kicker: "Mobile apps for Android and iOS",
-    hero_lead: "I take apps from idea to Google Play and the App Store: architecture, UI, API integration, push notifications and localization. Clean Architecture and BLoC in Flutter, with a native Android (Kotlin) background.",
-    hero_resume: "Download resume", hero_contact: "Contact me",
-    stats: [["8", "apps on Google Play"], ["2", "apps on the App Store"], ["1.5K+", "installs of my top app"], ["3×", "1st place in competitions"]],
+    skip: "Skip to content",
+    nav_apps: "Apps", nav_projects: "Projects", nav_path: "Path", nav_contact: "Contact",
+    hello: "Hi, I’m Adilxan",
+    headline: "I build Flutter apps that people use every day.",
+    intro: "Flutter developer from Nukus. I take an app from the first screen to the store release: 8 apps on Google Play, 2 on the App Store. Open to roles in Tashkent or remote.",
+    cta_resume: "Download resume", cta_tg: "Message me on Telegram",
     apps_title: "Apps in the stores",
-    apps_sub: "Flutter apps I built and published at Data Business Center — used by real people every day.",
+    apps_lede: "Built and published at Data Business Center. Every number below comes from Google Play Console and Firebase.",
     proj_title: "More projects",
-    proj_sub: "Native Android and Flutter projects with source code on GitHub and GitLab.",
-    skills_title: "Skills", exp_title: "Experience", edu_title: "Education", awards_title: "Awards",
-    contact_title: "Let’s work together",
-    contact_sub: "Open to Flutter developer roles — Tashkent, hybrid or remote. The fastest way to reach me is Telegram.",
-    phone: "Phone", footer: "Flutter Developer", source: "Source", install: "installs",
+    proj_lede: "Native Android and Flutter work with open source code.",
+    skills_title: "What I work with",
+    path_title: "Path",
+    awards_title: "Awards",
+    contact_title: "Hiring a Flutter developer? Let’s talk.",
+    contact_text: "Telegram is the fastest way to reach me. I usually reply within a few hours.",
+    full_cv: "Full CV (PDF)",
+    my_part: "My part",
+    role_team: "team project",
+    caption: (a) => `<b>${a.name}</b>: ${a.cap.en}`,
   },
   uz: {
-    nav_apps: "Ilovalar", nav_projects: "Loyihalar", nav_exp: "Tajriba", nav_contact: "Aloqa",
-    hero_kicker: "Android va iOS uchun mobil ilovalar",
-    hero_lead: "Ilovani gʻoyadan Google Play va App Store’gacha olib chiqaman: arxitektura, UI, API integratsiya, push xabarlar va lokalizatsiya. Flutter’da Clean Architecture va BLoC, native Android (Kotlin) tajribasi bilan.",
-    hero_resume: "Rezyumeni yuklab olish", hero_contact: "Bogʻlanish",
-    stats: [["8", "ilova Google Play’da"], ["2", "ilova App Store’da"], ["1.5K+", "eng katta ilovam oʻrnatilishi"], ["3×", "tanlovlarda 1-oʻrin"]],
+    skip: "Asosiy qismga oʻtish",
+    nav_apps: "Ilovalar", nav_projects: "Loyihalar", nav_path: "Yoʻl", nav_contact: "Aloqa",
+    hello: "Salom, men Adilxan",
+    headline: "Odamlar har kuni foydalanadigan Flutter ilovalarini yarataman.",
+    intro: "Nukuslik Flutter dasturchi. Ilovani birinchi ekrandan doʻkonga chiqarishgacha olib boraman: 8 ta ilova Google Play’da, 2 tasi App Store’da. Toshkentda yoki masofaviy ishlashga tayyorman.",
+    cta_resume: "Rezyumeni yuklab olish", cta_tg: "Telegram’da yozish",
     apps_title: "Doʻkonlardagi ilovalar",
-    apps_sub: "Data Business Center’da yaratib, doʻkonlarga chiqargan Flutter ilovalarim — ulardan har kuni haqiqiy odamlar foydalanadi.",
+    apps_lede: "Data Business Center’da yaratib, chiqarganman. Pastdagi raqamlar Google Play Console va Firebase’dan olingan.",
     proj_title: "Boshqa loyihalar",
-    proj_sub: "Native Android va Flutter loyihalari, kodi GitHub va GitLab’da ochiq.",
-    skills_title: "Koʻnikmalar", exp_title: "Ish tajribasi", edu_title: "Taʼlim", awards_title: "Yutuqlar",
-    contact_title: "Birga ishlaymiz",
-    contact_sub: "Flutter dasturchi lavozimlariga ochiqman — Toshkent, gibrid yoki masofaviy. Eng tez aloqa — Telegram.",
-    phone: "Telefon", footer: "Flutter dasturchi", source: "Kod", install: "oʻrnatish",
+    proj_lede: "Kodi ochiq native Android va Flutter loyihalari.",
+    skills_title: "Nimalar bilan ishlayman",
+    path_title: "Yoʻl",
+    awards_title: "Yutuqlar",
+    contact_title: "Flutter dasturchi kerakmi? Gaplashamiz.",
+    contact_text: "Menga eng tez Telegram orqali yetib borasiz. Odatda bir necha soat ichida javob beraman.",
+    full_cv: "Toʻliq CV (PDF)",
+    my_part: "Mening hissam",
+    role_team: "jamoaviy loyiha",
+    caption: (a) => `<b>${a.name}</b>: ${a.cap.uz}`,
   },
   ru: {
-    nav_apps: "Приложения", nav_projects: "Проекты", nav_exp: "Опыт", nav_contact: "Контакты",
-    hero_kicker: "Мобильные приложения для Android и iOS",
-    hero_lead: "Довожу приложения от идеи до Google Play и App Store: архитектура, UI, интеграция с API, push-уведомления и локализация. Clean Architecture и BLoC во Flutter, плюс опыт нативной Android-разработки на Kotlin.",
-    hero_resume: "Скачать резюме", hero_contact: "Связаться",
-    stats: [["8", "приложений в Google Play"], ["2", "приложения в App Store"], ["1.5K+", "установок главного приложения"], ["3×", "1-е место на конкурсах"]],
+    skip: "Перейти к содержанию",
+    nav_apps: "Приложения", nav_projects: "Проекты", nav_path: "Путь", nav_contact: "Контакты",
+    hello: "Привет, я Адилхан",
+    headline: "Делаю Flutter-приложения, которыми люди пользуются каждый день.",
+    intro: "Flutter-разработчик из Нукуса. Веду приложение от первого экрана до релиза в сторе: 8 приложений в Google Play, 2 в App Store. Открыт к работе в Ташкенте или удалённо.",
+    cta_resume: "Скачать резюме", cta_tg: "Написать в Telegram",
     apps_title: "Приложения в сторах",
-    apps_sub: "Flutter-приложения, которые я создал и опубликовал в Data Business Center, — ими каждый день пользуются реальные люди.",
+    apps_lede: "Создал и опубликовал в Data Business Center. Все цифры ниже взяты из Google Play Console и Firebase.",
     proj_title: "Другие проекты",
-    proj_sub: "Нативные Android- и Flutter-проекты с открытым кодом на GitHub и GitLab.",
-    skills_title: "Навыки", exp_title: "Опыт работы", edu_title: "Образование", awards_title: "Награды",
-    contact_title: "Давайте работать вместе",
-    contact_sub: "Открыт к вакансиям Flutter-разработчика — Ташкент, гибрид или удалённо. Быстрее всего ответлю в Telegram.",
-    phone: "Телефон", footer: "Flutter-разработчик", source: "Код", install: "установок",
+    proj_lede: "Нативный Android и Flutter с открытым кодом.",
+    skills_title: "С чем работаю",
+    path_title: "Путь",
+    awards_title: "Награды",
+    contact_title: "Ищете Flutter-разработчика? Давайте обсудим.",
+    contact_text: "Быстрее всего со мной связаться в Telegram. Обычно отвечаю в течение нескольких часов.",
+    full_cv: "Полное CV (PDF)",
+    my_part: "Моя часть",
+    role_team: "командный проект",
+    caption: (a) => `<b>${a.name}</b>: ${a.cap.ru}`,
   },
 };
 
-// ---------- featured apps ----------
+/* ---------------- apps (phone + shipped list) ---------------- */
 const APPS = [
   {
-    name: "Xalq murojaati", tag: "Flutter · Android + iOS",
-    desc: {
-      en: "Official app for citizen appeals to the Supreme Council (Joqarǵı Keńes) of Karakalpakstan. I migrated it from Kotlin to Flutter and shipped it to Android and iOS as a regular update, so no users were lost.",
-      uz: "Qoraqalpogʻiston Respublikasi Joqarǵı Keńesiga fuqarolar murojaatlari uchun rasmiy ilova. Uni Kotlin’dan Flutter’ga koʻchirib, Android va iOS’ga oddiy yangilanish sifatida chiqardim — birorta foydalanuvchi yoʻqolmadi.",
-      ru: "Официальное приложение для обращений граждан в Жокаргы Кенес Республики Каракалпакстан. Перенёс его с Kotlin на Flutter и выпустил для Android и iOS как обычное обновление — без потери пользователей.",
-    },
-    metrics: { en: ["1.5K+ installs", "620 monthly active devices", "97%+ crash-free"], uz: ["1,5K+ oʻrnatish", "oyiga 620 faol qurilma", "97%+ crash-free"], ru: ["1,5K+ установок", "620 активных устройств в месяц", "97%+ без сбоев"] },
-    stack: "Clean Architecture · Cubit · go_router · Dio · Google Maps · FCM · 3 languages",
+    id: "xalq", name: "Xalq murojaati", img: "assets/apps/xalq.webp", color: "#2c5fb8",
+    cap: { en: "citizen appeals to the Supreme Council of Karakalpakstan, 1.5K+ installs.",
+           uz: "Joqarǵı Keńesga fuqarolar murojaati, 1,5K+ oʻrnatish.",
+           ru: "обращения граждан в Жокаргы Кенес, 1,5K+ установок." },
+    what: { en: "Official app for citizen appeals to the Supreme Council (Joqarǵı Keńes) of Karakalpakstan. I moved it from Kotlin to Flutter and shipped it to Android and iOS as a regular update, so nobody lost the app or their data.",
+            uz: "Qoraqalpogʻiston Respublikasi Joqarǵı Keńesiga fuqarolar murojaati uchun rasmiy ilova. Uni Kotlin’dan Flutter’ga koʻchirib, Android va iOS’ga oddiy yangilanish sifatida chiqardim — hech kim ilovani ham, maʼlumotini ham yoʻqotmadi.",
+            ru: "Официальное приложение для обращений граждан в Жокаргы Кенес Республики Каракалпакстан. Перенёс его с Kotlin на Flutter и выпустил для Android и iOS обычным обновлением — никто не потерял ни приложение, ни данные." },
+    tech: "Clean Architecture, Cubit, go_router, Dio, Google Maps, FCM, 3 languages",
+    nums: { en: ["1.5K+ installs", "620 monthly active devices", "97%+ crash-free users"],
+            uz: ["1,5K+ oʻrnatish", "oyiga 620 faol qurilma", "97%+ crash-free"],
+            ru: ["1,5K+ установок", "620 активных устройств в месяц", "97%+ без сбоев"] },
     links: [["Google Play", PLAY + "com.visionsystems.murojaat"], ["App Store", IOS + "1658670240"]],
   },
   {
-    name: "QR Gastronomy", tag: "Flutter · Android + iOS",
-    desc: {
-      en: "Restaurant guide for Uzbekistan in 4 languages: scan the QR code on a table to open the menu, find places nearby on the map and leave a review.",
-      uz: "Oʻzbekiston uchun 4 tilli restoranlar qoʻllanmasi: stol ustidagi QR kodni skanerlab menyuni ochish, xaritada yaqin joylarni topish va sharh qoldirish.",
-      ru: "Гид по ресторанам Узбекистана на 4 языках: сканируй QR-код на столе, чтобы открыть меню, находи заведения рядом на карте и оставляй отзывы.",
-    },
-    metrics: { en: ["270+ installs in 6 months", "+520%", "5.0★"], uz: ["6 oyda 270+ oʻrnatish", "+520%", "5.0★"], ru: ["270+ установок за 6 месяцев", "+520%", "5.0★"] },
-    stack: "Clean Architecture · BLoC · Yandex MapKit · QR scanner · 11 screens",
+    id: "gastro", name: "QR Gastronomy", img: "assets/apps/gastro.webp", color: "#3c5a3a",
+    cap: { en: "scan a table QR code to open the menu, 270+ installs, 5.0★.",
+           uz: "stoldagi QR orqali menyu, 270+ oʻrnatish, 5.0★.",
+           ru: "меню по QR-коду на столе, 270+ установок, 5.0★." },
+    what: { en: "Restaurant guide for Uzbekistan in 4 languages. Guests scan the QR code on a table to open the menu, find places nearby on the map and leave a review.",
+            uz: "Oʻzbekiston uchun 4 tilli restoranlar qoʻllanmasi. Mehmon stoldagi QR kodni skanerlab menyuni ochadi, xaritada yaqin joylarni topadi va sharh qoldiradi.",
+            ru: "Гид по ресторанам Узбекистана на 4 языках. Гость сканирует QR-код на столе, открывает меню, находит места рядом на карте и оставляет отзыв." },
+    tech: "Clean Architecture with 9 use cases, BLoC, Yandex MapKit, QR scanner, 11 screens",
+    nums: { en: ["270+ installs in 6 months", "+520%", "5.0★"], uz: ["6 oyda 270+ oʻrnatish", "+520%", "5.0★"], ru: ["270+ установок за 6 месяцев", "+520%", "5.0★"] },
     links: [["Google Play", PLAY + "uz.visionsystemcorp.gastronomic"], ["App Store", IOS + "6761453845"], ["GitHub", GH + "gastronomic"]],
   },
   {
-    name: "NURA", tag: "Flutter · full-stack",
-    desc: {
-      en: "Pregnancy-care app that connects patients with their doctor and clinic. I built everything solo: the Flutter app, the Kotlin/Ktor backend and the React admin panel.",
-      uz: "Homiladorlarni shifokor va klinika bilan bogʻlaydigan ilova. Hammasini oʻzim yaratganman: Flutter ilova, Kotlin/Ktor backend va React admin panel.",
-      ru: "Приложение для беременных, которое связывает пациенток с врачом и клиникой. Сделал всё сам: Flutter-приложение, бэкенд на Kotlin/Ktor и админ-панель на React.",
-    },
-    metrics: { en: ["Real-time chat", "Medication reminders", "~50 backend tests"], uz: ["Real vaqtdagi chat", "Dori eslatmalari", "~50 ta backend test"], ru: ["Чат в реальном времени", "Напоминания о лекарствах", "~50 тестов бэкенда"] },
-    stack: "Cubit · WebSockets · Ktor · PostgreSQL · JWT · Docker · React",
+    id: "nura", name: "NURA", img: "assets/apps/nura.webp", color: "#b9576f",
+    cap: { en: "pregnancy care with a doctor chat, built solo end to end.",
+           uz: "shifokor bilan chatli homiladorlik ilovasi, toʻliq oʻzim yaratganman.",
+           ru: "приложение для беременных с чатом врача, сделал целиком сам." },
+    what: { en: "Pregnancy-care app that connects patients with their doctor and clinic: real-time chat, medication reminders, lab and ultrasound results. I built all of it alone, including the Kotlin/Ktor backend and the React admin panel.",
+            uz: "Homiladorlarni shifokor va klinika bilan bogʻlaydigan ilova: real vaqtdagi chat, dori eslatmalari, tahlil va UZI natijalari. Hammasini, jumladan Kotlin/Ktor backend va React admin panelni ham, oʻzim yozganman.",
+            ru: "Приложение, которое связывает беременных с врачом и клиникой: чат в реальном времени, напоминания о лекарствах, анализы и УЗИ. Сделал всё сам, включая бэкенд на Kotlin/Ktor и админ-панель на React." },
+    tech: "Cubit, WebSockets, local notifications, Ktor, PostgreSQL, JWT, Docker, React",
+    nums: { en: ["Full stack, solo", "~50 backend tests"], uz: ["Toʻliq stack, yakka", "~50 ta backend test"], ru: ["Full stack, в одиночку", "~50 тестов бэкенда"] },
     links: [["Google Play", PLAY + "uz.visioncrop.nura"], ["GitHub", GH + "nura"]],
   },
   {
-    name: "UY BAZAR", tag: "Flutter · team project",
-    desc: {
-      en: "Real-estate platform that turns realtors’ Instagram videos into listings with AI. I built the Flutter app: Instagram-style video feed, map, filters and an AI assistant chat with voice input.",
-      uz: "Makler Instagram videolarini AI yordamida eʼlonlarga aylantiradigan koʻchmas mulk platformasi. Flutter ilovani men yozganman: Instagram uslubidagi video lenta, xarita, filtrlar va ovozli AI yordamchi.",
-      ru: "Платформа недвижимости, которая с помощью ИИ превращает Instagram-видео риелторов в объявления. Я сделал Flutter-приложение: видеолента в стиле Instagram, карта, фильтры и ИИ-ассистент с голосовым вводом.",
-    },
-    metrics: { en: ["~20K lines of Dart", "38 test files"], uz: ["~20K qator Dart", "38 ta test fayl"], ru: ["~20K строк на Dart", "38 файлов тестов"] },
-    stack: "Riverpod · go_router · Dio · video_player · flutter_map · FCM",
+    id: "uybazar", name: "UY BAZAR", img: "assets/apps/uybazar.webp", color: "#2f6bff", team: true,
+    cap: { en: "real estate from realtors’ Instagram videos; I built the Flutter app.",
+           uz: "makler videolaridan koʻchmas mulk eʼlonlari; Flutter ilovani men yozganman.",
+           ru: "недвижимость из Instagram-видео риелторов; Flutter-приложение сделал я." },
+    what: { en: "Real-estate platform that turns realtors’ Instagram videos into listings with AI. My part is the Flutter app: an Instagram-style video feed, map, filters and an AI assistant chat with voice input.",
+            uz: "Makler Instagram videolarini AI yordamida eʼlonlarga aylantiradigan koʻchmas mulk platformasi. Mening hissam — Flutter ilova: Instagram uslubidagi video lenta, xarita, filtrlar va ovozli AI yordamchi.",
+            ru: "Платформа недвижимости, которая с помощью ИИ превращает Instagram-видео риелторов в объявления. Моя часть — Flutter-приложение: видеолента в стиле Instagram, карта, фильтры и ИИ-ассистент с голосовым вводом." },
+    tech: "Riverpod, go_router, Dio, video_player, flutter_map, FCM",
+    nums: { en: ["~20K lines of Dart", "38 test files"], uz: ["~20K qator Dart", "38 ta test fayl"], ru: ["~20K строк Dart", "38 файлов тестов"] },
     links: [["Google Play", PLAY + "uz.dbc.uybazar"]],
   },
 ];
 
-// ---------- other projects ----------
-const PROJECTS = [
-  { name: "SwiftChat", k: true, d: { en: "Offline-first messenger: 12 modules, Compose, WebSocket sync, video calls, CI with screenshot tests.", uz: "Oflayn ishlay oladigan messenjer: 12 modul, Compose, WebSocket sinxronizatsiya, video qoʻngʻiroqlar, CI.", ru: "Мессенджер offline-first: 12 модулей, Compose, синхронизация по WebSocket, видеозвонки, CI." }, links: [["GitHub", GH + "SwiftChat"]] },
-  { name: "Kurs", k: false, d: { en: "Exchange rates for 74 currencies: charts, converter, archive since 2000, offline cache, 11 tests.", uz: "74 valyuta kursi: grafiklar, konvertor, 2000-yildan beri arxiv, oflayn kesh, 11 ta test.", ru: "Курсы 74 валют: графики, конвертер, архив с 2000 года, офлайн-кэш, 11 тестов." }, links: [["GitHub", GH + "currency_app"]] },
-  { name: "Music App", k: true, d: { en: "Streaming client: background playback with Media3, offline downloads with WorkManager and Room.", uz: "Musiqa ilovasi: Media3 bilan fonda ijro, WorkManager va Room bilan oflayn yuklab olish.", ru: "Музыкальный клиент: фоновое воспроизведение на Media3, офлайн-загрузки через WorkManager и Room." }, links: [["GitLab", GL + "MusicApp"]] },
-  { name: "Recipes App", k: true, d: { en: "13 screens, Orbit MVI, Paging 3, cooking mode with step timers, Uzbek and Russian.", uz: "13 ta ekran, Orbit MVI, Paging 3, qadam taymerli pishirish rejimi, oʻzbek va rus tillari.", ru: "13 экранов, Orbit MVI, Paging 3, режим готовки с таймерами шагов, узбекский и русский." }, links: [["GitLab", GL + "RecipesApp"]] },
-  { name: "Hydro: Water Reminder", k: true, d: { en: "Water reminders with WorkManager, home-screen widget and Firebase.", uz: "WorkManager eslatmalari, bosh ekran vidjeti va Firebase.", ru: "Напоминания о воде на WorkManager, виджет на главном экране и Firebase." }, links: [["Play", PLAY + "com.visionsystems.waterreminder"], ["GitHub", GH + "WaterReminder"]] },
-  { name: "Jungle 15 Puzzle", k: true, d: { en: "Puzzle game with a world leaderboard on Firestore and Google sign-in.", uz: "Firestore’da jahon reytingi va Google orqali kirish bor boshqotirma oʻyini.", ru: "Головоломка с мировым рейтингом на Firestore и входом через Google." }, links: [["Play", PLAY + "uz.visionsystemscorp.puzzle15game"], ["GitHub", GH + "Puzzle15_Game"]] },
+/* phone screens — mock UIs in each app's own language */
+const SCREENS = {
+  xalq: (a) => `
+    <div class="bar w" style="--n:0"><img src="${a.img}" alt="">Xalıq múrájatı</div>
+    <div class="h w" style="--n:1">Jańa múrájat</div>
+    <div class="field w" style="--n:2">Múrájat teması</div>
+    <div class="field tall w" style="--n:3">Mashqalanı tolıq jazıń…</div>
+    <div class="row2 w" style="--n:4"><div class="tile" style="background:#7fa3dd">＋</div>
+      <div class="tile" style="background:#cfe0f7;color:#2c5fb8">📍</div></div>
+    <span class="chip w" style="--n:5;background:#fff4dc;color:#a16a00">Kórip shıǵılmaqta</span>
+    <div class="pbtn w" style="--n:6;background:#2c5fb8">Jiberiw</div>`,
+  gastro: (a) => `
+    <div class="bar w" style="--n:0"><img src="${a.img}" alt="">QR Gastronomic</div>
+    <div class="qr w" style="--n:1"><i></i></div>
+    <div class="card w" style="--n:2"><b>Restoran</b> <span style="float:right;color:#c58a00">★ 5.0</span>
+      <div style="color:#6a7189">Ochiq · 23:00 gacha</div></div>
+    <div class="card w" style="--n:3">
+      <div class="line-item"><span>Palov</span><b>45 000</b></div>
+      <div class="line-item"><span>Shashlik</span><b>18 000</b></div>
+      <div class="line-item" style="border:0"><span>Koʻk choy</span><b>6 000</b></div></div>
+    <div class="pbtn w" style="--n:4;background:#3c5a3a">Sharh qoldirish</div>`,
+  nura: (a) => `
+    <div class="bar w" style="--n:0"><img src="${a.img}" alt="">Nura</div>
+    <div class="ring w" style="--n:1"><div><b>24</b>hafta</div></div>
+    <div class="card w" style="--n:2;display:flex;justify-content:space-between;align-items:center">
+      <span><b>Foliy kislota</b><br><span style="color:#6a7189">09:00</span></span>
+      <span style="width:24px;height:24px;border-radius:50%;background:#b9576f;display:grid;place-items:center;color:#fff">✓</span></div>
+    <div class="bubble w" style="--n:3">Tahlil natijalari yaxshi 👍</div>
+    <div class="bubble me w" style="--n:4;background:#b9576f">Rahmat, doktor!</div>`,
+  uybazar: (a) => `
+    <div class="bar w" style="--n:0"><img src="${a.img}" alt="">UY BAZAR</div>
+    <div class="video w" style="--n:1"><span class="play"></span><div class="rail"><i></i><i></i><i></i></div>
+      <div class="price">$42 000</div><div>3 xonali · Nukus</div></div>
+    <div class="bubble w" style="--n:2">Markazga yaqin 2 xonali uy bormi?</div>
+    <div class="bubble me w" style="--n:3;background:#2f6bff">🎙 0:04</div>`,
+};
+
+/* ---------------- other projects ---------------- */
+const OTHERS = [
+  { name: "SwiftChat", ic: "kotlin", d: { en: "Offline-first messenger: 12 modules, Compose, WebSocket sync, video calls, CI with screenshot tests.", uz: "Oflayn ishlay oladigan messenjer: 12 modul, Compose, WebSocket sinxronizatsiya, video qoʻngʻiroqlar, CI.", ru: "Мессенджер offline-first: 12 модулей, Compose, синхронизация по WebSocket, видеозвонки, CI." }, links: [["GitHub", GH + "SwiftChat"]] },
+  { name: "Kurs", ic: "flutter", d: { en: "Exchange rates for 74 currencies: charts, converter, archive since 2000, offline cache, 11 tests.", uz: "74 valyuta kursi: grafiklar, konvertor, 2000-yildan beri arxiv, oflayn kesh, 11 ta test.", ru: "Курсы 74 валют: графики, конвертер, архив с 2000 года, офлайн-кэш, 11 тестов." }, links: [["GitHub", GH + "currency_app"]] },
+  { name: "Hydro: Water Reminder", img: "assets/apps/hydro.webp", d: { en: "Water reminders on WorkManager, a home-screen widget and Firebase.", uz: "WorkManager eslatmalari, bosh ekran vidjeti va Firebase.", ru: "Напоминания на WorkManager, виджет на главном экране и Firebase." }, links: [["Google Play", PLAY + "com.visionsystems.waterreminder"], ["GitHub", GH + "WaterReminder"]] },
+  { name: "Jungle 15 Puzzle", img: "assets/apps/puzzle.webp", d: { en: "Puzzle game with a world leaderboard on Firestore and Google sign-in.", uz: "Firestore’da jahon reytingi va Google orqali kirish bor boshqotirma.", ru: "Головоломка с мировым рейтингом на Firestore и входом через Google." }, links: [["Google Play", PLAY + "uz.visionsystemscorp.puzzle15game"], ["GitHub", GH + "Puzzle15_Game"]] },
+  { name: "Music App", ic: "kotlin", d: { en: "Streaming client: background playback with Media3, offline downloads with WorkManager and Room.", uz: "Musiqa ilovasi: Media3 bilan fonda ijro, WorkManager va Room bilan oflayn yuklab olish.", ru: "Музыкальный клиент: фоновое воспроизведение на Media3, офлайн-загрузки через WorkManager и Room." }, links: [["GitLab", GL + "MusicApp"]] },
+  { name: "Neon 2048", img: "assets/apps/neon.webp", d: { en: "The 2048 puzzle with undo, autosave and custom-drawn board.", uz: "Bekor qilish va avtosaqlash bor 2048 oʻyini.", ru: "Игра 2048 с отменой хода и автосохранением." }, links: [["Google Play", PLAY + "uz.visionsystemcorp.app.game2048"], ["GitHub", GH + "2048_Game"]] },
+  { name: "Recipes App", ic: "kotlin", d: { en: "13 screens, Orbit MVI, Paging 3, cooking mode with step timers, Uzbek and Russian.", uz: "13 ta ekran, Orbit MVI, Paging 3, qadam taymerli pishirish rejimi.", ru: "13 экранов, Orbit MVI, Paging 3, режим готовки с таймерами шагов." }, links: [["GitLab", GL + "RecipesApp"]] },
+  { name: "LinguaQuiz", img: "assets/apps/lingua.webp", d: { en: "Offline English quizzes with pictures: 10 levels, 50 quizzes.", uz: "Rasmli oflayn ingliz tili testlari: 10 daraja, 50 ta test.", ru: "Офлайн-тесты по английскому с картинками: 10 уровней, 50 тестов." }, links: [["Google Play", PLAY + "com.visionsystems.linguaquiz"]] },
 ];
 
-// ---------- skills ----------
-const SKILLS = {
-  en: [["Flutter & Dart", ["Dart 3", "BLoC / Cubit", "Riverpod", "Provider", "get_it", "go_router", "Dio", "Retrofit", "Freezed", "WebSockets", "Localization"]],
-       ["Architecture", ["Clean Architecture", "Repository pattern", "Use cases", "Dependency injection", "MVI", "MVVM"]],
-       ["Services", ["Firebase Auth", "FCM", "Crashlytics", "Google Maps", "Yandex MapKit", "Google ML Kit", "REST APIs"]],
-       ["Native Android & backend", ["Kotlin", "Jetpack Compose", "Coroutines & Flow", "Hilt", "Room", "WorkManager", "Ktor", "PostgreSQL", "Docker"]]],
+/* ---------------- skills / path / awards ---------------- */
+const TOOLS = {
+  en: [["flutter", "Flutter", "Dart 3, BLoC and Cubit, Riverpod, Provider, get_it, go_router, Dio, Retrofit, Freezed, WebSockets, local notifications, localization"],
+       ["dart", "Architecture", "Clean Architecture (feature-first), repository pattern, use cases, dependency injection, MVI, MVVM"],
+       ["firebase", "Services", "Firebase Auth, Cloud Messaging, Crashlytics, Google Maps, Yandex MapKit, Google ML Kit, REST APIs"],
+       ["kotlin", "Native Android", "Kotlin, Jetpack Compose, Coroutines and Flow, Hilt, Room, WorkManager, Media3"],
+       ["android", "Backend and delivery", "Kotlin + Ktor, PostgreSQL, JWT, Docker, Git, GitHub Actions, Play Console, App Store Connect"]],
 };
-SKILLS.uz = SKILLS.en.map(([k, v], i) => [["Flutter va Dart", "Arxitektura", "Servislar", "Native Android va backend"][i], v]);
-SKILLS.ru = SKILLS.en.map(([k, v], i) => [["Flutter и Dart", "Архитектура", "Сервисы", "Нативный Android и бэкенд"][i], v]);
+TOOLS.uz = TOOLS.en.map((r, i) => [r[0], ["Flutter", "Arxitektura", "Servislar", "Native Android", "Backend va chiqarish"][i], r[2]]);
+TOOLS.ru = TOOLS.en.map((r, i) => [r[0], ["Flutter", "Архитектура", "Сервисы", "Нативный Android", "Бэкенд и релизы"][i], r[2]]);
 
-// ---------- experience / education / awards ----------
-const EXP = {
-  en: [{ t: "Mobile Developer (Flutter)", o: "Data Business Center, Nukus · freelance", d: "Oct 2025 – Present",
-         b: ["Released 4 Flutter apps (Android + iOS) and 4 native Kotlin apps on Google Play and the App Store.",
-             "Migrated the government app Xalq murojaati from Kotlin to Flutter without losing users.",
-             "Built a shared Flutter foundation: Clean Architecture, BLoC/Cubit, go_router, Dio interceptors, FCM, localization."] },
-       { t: "Freelance Mobile Developer", o: "PDP University", d: "", b: ["Built a tablet app for the university cafeteria using Google ML Kit."] }],
-  uz: [{ t: "Mobil dasturchi (Flutter)", o: "Data Business Center, Nukus · freelance", d: "2025-yil oktabr – hozir",
-         b: ["4 ta Flutter (Android + iOS) va 4 ta native Kotlin ilovani Google Play va App Store’ga chiqardim.",
-             "Xalq murojaati davlat ilovasini Kotlin’dan Flutter’ga foydalanuvchilarni yoʻqotmasdan koʻchirdim.",
-             "Umumiy Flutter asosini yaratdim: Clean Architecture, BLoC/Cubit, go_router, Dio interceptorlar, FCM, lokalizatsiya."] },
-       { t: "Freelance mobil dasturchi", o: "PDP University", d: "", b: ["Universitet oshxonasi uchun Google ML Kit asosida planshet ilova yaratdim."] }],
-  ru: [{ t: "Мобильный разработчик (Flutter)", o: "Data Business Center, Нукус · фриланс", d: "окт. 2025 – наст. время",
-         b: ["Выпустил 4 Flutter-приложения (Android + iOS) и 4 нативных приложения на Kotlin в Google Play и App Store.",
-             "Перенёс государственное приложение Xalq murojaati с Kotlin на Flutter без потери пользователей.",
-             "Создал общую основу для Flutter-приложений: Clean Architecture, BLoC/Cubit, go_router, интерсепторы Dio, FCM, локализация."] },
-       { t: "Мобильный разработчик (фриланс)", o: "PDP University", d: "", b: ["Сделал планшетное приложение для университетской столовой на Google ML Kit."] }],
-};
-const EDU = {
-  en: [["GITA IT Academy, Tashkent", "Mobile Development", "2025 – 2026"], ["PDP University", "Flutter Development", "2024 – 2025"], ["Tashkent University of Information Technologies", "B.Sc. Computer Engineering", "2020 – 2024"]],
-  uz: [["GITA IT Academy, Toshkent", "Mobil dasturlash", "2025 – 2026"], ["PDP University", "Flutter dasturlash", "2024 – 2025"], ["Toshkent axborot texnologiyalari universiteti", "Kompyuter injiniringi, bakalavr", "2020 – 2024"]],
-  ru: [["GITA IT Academy, Ташкент", "Мобильная разработка", "2025 – 2026"], ["PDP University", "Flutter-разработка", "2024 – 2025"], ["Ташкентский университет информационных технологий", "Бакалавр, компьютерная инженерия", "2020 – 2024"]],
-};
-const AWARDS = {
-  en: [["1st place, “Best Website”", "InnovAItion Hack 2025 — Cup of the Chairman of the Supreme Council of Karakalpakstan"],
-       ["1st place", "Angel Connect hackathon — IT Park “AI LAB”, ProBusiness, U-Enter"],
-       ["1st place, “Best Website”", "“Zamonaviy kasblar” competition — Karakalpakstan stage, 2026"]],
-  uz: [["1-oʻrin, “Eng yaxshi veb-sayt”", "InnovAItion Hack 2025 — Qoraqalpogʻiston Respublikasi Joqarǵı Keńesi Raisi kubogi"],
-       ["1-oʻrin", "Angel Connect hakatoni — IT Park “AI LAB”, ProBusiness, U-Enter"],
-       ["1-oʻrin, “Eng yaxshi veb-sayt”", "“Zamonaviy kasblar” tanlovi — Qoraqalpogʻiston bosqichi, 2026"]],
-  ru: [["1-е место, «Лучший веб-сайт»", "InnovAItion Hack 2025 — Кубок Председателя Жокаргы Кенеса Республики Каракалпакстан"],
-       ["1-е место", "Хакатон Angel Connect — IT Park «AI LAB», ProBusiness, U-Enter"],
-       ["1-е место, «Лучший веб-сайт»", "Конкурс «Zamonaviy kasblar» — этап Республики Каракалпакстан, 2026"]],
+const PATH = {
+  en: [["Oct 2025 – now", "Mobile Developer (Flutter), Data Business Center", "Nukus, freelance. 4 Flutter and 4 Kotlin apps released; shared Flutter foundation for the team’s apps.", true],
+       ["2025 – 2026", "GITA IT Academy, Tashkent", "Mobile development course: native Android and Flutter."],
+       ["2024 – 2025", "PDP University", "Flutter development. Built a tablet app for the university cafeteria with Google ML Kit."],
+       ["2020 – 2024", "Tashkent University of Information Technologies", "B.Sc. in Computer Engineering."]],
+  uz: [["2025-yil oktabr – hozir", "Mobil dasturchi (Flutter), Data Business Center", "Nukus, freelance. 4 ta Flutter va 4 ta Kotlin ilova chiqardim; jamoa ilovalari uchun umumiy Flutter asosini yaratdim.", true],
+       ["2025 – 2026", "GITA IT Academy, Toshkent", "Mobil dasturlash kursi: native Android va Flutter."],
+       ["2024 – 2025", "PDP University", "Flutter dasturlash. Universitet oshxonasi uchun Google ML Kit asosida planshet ilova yaratdim."],
+       ["2020 – 2024", "Toshkent axborot texnologiyalari universiteti", "Kompyuter injiniringi, bakalavr."]],
+  ru: [["окт. 2025 – сейчас", "Мобильный разработчик (Flutter), Data Business Center", "Нукус, фриланс. Выпустил 4 приложения на Flutter и 4 на Kotlin; общая Flutter-основа для приложений команды.", true],
+       ["2025 – 2026", "GITA IT Academy, Ташкент", "Курс мобильной разработки: нативный Android и Flutter."],
+       ["2024 – 2025", "PDP University", "Flutter-разработка. Сделал планшетное приложение для университетской столовой на Google ML Kit."],
+       ["2020 – 2024", "Ташкентский университет информационных технологий", "Бакалавр, компьютерная инженерия."]],
 };
 
-// ---------- render ----------
+const WINS = {
+  en: [["InnovAItion Hack 2025, “Best Website”", "Cup of the Chairman of the Supreme Council of Karakalpakstan, with IT Park Karakalpakstan. Nov 2025."],
+       ["Angel Connect hackathon", "By IT Park “AI LAB”, ProBusiness club and U-Enter. Team TechDiff, PDP University."],
+       ["“Zamonaviy kasblar”, “Best Website”", "Karakalpakstan stage of the Five Initiatives Olympiad, 2026. Advanced to the national stage."]],
+  uz: [["InnovAItion Hack 2025, “Eng yaxshi veb-sayt”", "Qoraqalpogʻiston Respublikasi Joqarǵı Keńesi Raisi kubogi, IT Park Karakalpakstan bilan. 2025-yil noyabr."],
+       ["Angel Connect hakatoni", "IT Park “AI LAB”, ProBusiness klubi va U-Enter tomonidan. TechDiff jamoasi, PDP University."],
+       ["“Zamonaviy kasblar”, “Eng yaxshi veb-sayt”", "Besh tashabbus olimpiadasining Qoraqalpogʻiston bosqichi, 2026. Respublika bosqichiga chiqdi."]],
+  ru: [["InnovAItion Hack 2025, «Лучший веб-сайт»", "Кубок Председателя Жокаргы Кенеса Республики Каракалпакстан, совместно с IT Park Karakalpakstan. Ноябрь 2025."],
+       ["Хакатон Angel Connect", "От IT Park «AI LAB», клуба ProBusiness и U-Enter. Команда TechDiff, PDP University."],
+       ["«Zamonaviy kasblar», «Лучший веб-сайт»", "Этап Республики Каракалпакстан олимпиады «Пять инициатив», 2026. Прошёл на республиканский этап."]],
+};
+
+/* ---------------- render ---------------- */
 const $ = (s) => document.querySelector(s);
+let lang = "en";
+let current = 0;
+let timer = null;
+let userTook = false;
 
-function linksHtml(links, ghost = false) {
-  return links.map(([l, u], i) => `<a ${ghost || i > 0 ? 'class="ghost"' : ""} href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("");
+function storeLinks(links) {
+  return links.map(([l, u], i) =>
+    `<a class="store${i ? " ghost" : ""}" href="${u}" target="_blank" rel="noopener">${icon(storeIcon[l])}${l}</a>`).join("");
 }
 
-function render(lang) {
+function renderStatic() {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach((el) => { el.textContent = t[el.dataset.i]; });
   document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+  document.querySelectorAll('a.btn[href^="https://t.me"]').forEach((a) => a.insertAdjacentHTML("afterbegin", icon("telegram")));
+  $("#resumeBtn").href = lang === "uz" ? "assets/Adilxan_Kenesov_Resume_UZ.pdf" : "assets/Adilxan_Kenesov_Resume_EN.pdf";
 
-  const resume = $("#resumeBtn");
-  resume.href = lang === "uz" ? "assets/Adilxan_Kenesov_Resume_UZ.pdf" : "assets/Adilxan_Kenesov_Resume_EN.pdf";
+  $("#shipped").innerHTML = APPS.map((a) => `
+    <li class="ship">
+      <img src="${a.img}" alt="${a.name} icon" loading="lazy">
+      <div>
+        <h3>${a.name}${a.team ? `<span class="role-tag">${t.role_team}</span>` : ""}</h3>
+        <p class="what">${a.what[lang]}</p>
+        <p class="tech">${a.tech}</p>
+      </div>
+      <div class="result">
+        <div class="nums">${a.nums[lang].map((n) => `<span>${n}</span>`).join("")}</div>
+        <div class="stores">${storeLinks(a.links)}</div>
+      </div>
+    </li>`).join("");
 
-  $("#stats").innerHTML = t.stats.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#others").innerHTML = OTHERS.map((p) => `
+    <li class="other">
+      <span class="ic">${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : icon(p.ic)}</span>
+      <div>
+        <h3>${p.name}</h3>
+        <p>${p.d[lang]}</p>
+        <div class="stores">${storeLinks(p.links)}</div>
+      </div>
+    </li>`).join("");
 
-  $("#appCards").innerHTML = APPS.map((a) => `
-    <article class="card">
-      <div class="top"><h3>${a.name}</h3><span class="tag">${a.tag}</span></div>
-      <p>${a.desc[lang]}</p>
-      <div class="metrics">${a.metrics[lang].map((m) => `<span>${m}</span>`).join("")}</div>
-      <div class="stack">${a.stack}</div>
-      <div class="store">${linksHtml(a.links)}</div>
-    </article>`).join("");
+  $("#tools").innerHTML = TOOLS[lang].map(([ic, k, v]) => `<dt>${icon(ic)}${k}</dt><dd>${v}</dd>`).join("");
+  $("#pathList").innerHTML = PATH[lang].map(([w, h, p, now]) =>
+    `<li${now ? ' class="now"' : ""}><div class="when">${w}</div><h3>${h}</h3><p>${p}</p></li>`).join("");
+  $("#wins").innerHTML = WINS[lang].map(([h, p]) =>
+    `<li><span class="place">1st</span><h3>${h}</h3><p>${p}</p></li>`).join("");
+  if (lang !== "en") $("#wins").querySelectorAll(".place").forEach((e) => { e.textContent = lang === "uz" ? "1-oʻrin" : "1-е"; e.style.fontSize = "18px"; });
 
-  $("#projCards").innerHTML = PROJECTS.map((p) => `
-    <article class="pc">
-      <h3>${p.name}<span class="tag ${p.k ? "k" : ""}">${p.k ? "Kotlin" : "Flutter"}</span></h3>
-      <p>${p.d[lang]}</p>
-      <div class="store">${linksHtml(p.links)}</div>
-    </article>`).join("");
-
-  $("#skillList").innerHTML = SKILLS[lang].map(([k, v]) => `
-    <div class="sk"><h3>${k}</h3><div class="chips">${v.map((s) => `<span>${s}</span>`).join("")}</div></div>`).join("");
-
-  $("#expList").innerHTML = EXP[lang].map((e) => `
-    <div class="ti"><h3>${e.t}</h3><div class="meta">${e.o}${e.d ? " · " + e.d : ""}</div>
-    <ul>${e.b.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("");
-
-  $("#eduList").innerHTML = EDU[lang].map(([n, p, d]) => `
-    <div class="ti"><h3>${n}</h3><div class="meta">${p} · ${d}</div></div>`).join("");
-
-  $("#awardList").innerHTML = AWARDS[lang].map(([b, p]) => `<div class="aw"><b>🏆 ${b}</b><p>${p}</p></div>`).join("");
-
+  $("#switch").innerHTML = APPS.map((a, i) =>
+    `<button role="tab" aria-selected="${i === current}" data-k="${i}"><img src="${a.img}" alt="">${a.name}</button>`).join("");
+  $("#switch").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { userTook = true; stopAuto(); show(+b.dataset.k); }));
+  $("#caption").innerHTML = t.caption(APPS[current]);
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 
-document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => render(b.dataset.lang)));
-$("#year").textContent = new Date().getFullYear();
+function show(i, first = false) {
+  current = i;
+  const a = APPS[i];
+  const screen = $("#screen");
+  screen.innerHTML = `<div class="app">${SCREENS[a.id](a)}</div>`;
+  const app = screen.firstElementChild;
+  void app.offsetWidth;
+  app.classList.add("on");
+  $("#switch").querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  $("#caption").innerHTML = T[lang].caption(a);
+  if (!reduceMotion) {
+    const sw = $("#sweep"); sw.classList.remove("go"); void sw.offsetWidth; sw.classList.add("go");
+    if (!first) { const tag = $("#reloadTag"); tag.classList.remove("show"); void tag.offsetWidth; tag.classList.add("show"); }
+  }
+}
 
-let start = "en";
+function startAuto() {
+  if (reduceMotion || userTook) return;
+  stopAuto();
+  timer = setInterval(() => show((current + 1) % APPS.length), 5200);
+}
+function stopAuto() { clearInterval(timer); timer = null; }
+
+/* subtle tilt toward the pointer */
+function tilt() {
+  if (reduceMotion || !matchMedia("(pointer: fine)").matches) return;
+  const phone = $("#phone");
+  const hero = $("#hero");
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    phone.style.transform = `rotateY(${-10 + x * 16}deg) rotateX(${4 - y * 10}deg)`;
+  });
+  hero.addEventListener("pointerleave", () => { phone.style.transform = ""; });
+}
+
+/* ---------------- boot ---------------- */
 try {
   const q = new URLSearchParams(location.search).get("lang");
-  const saved = (q && T[q]) ? q : localStorage.getItem("lang");
+  const saved = localStorage.getItem("lang");
   const nav = (navigator.language || "").slice(0, 2);
-  start = saved || (nav === "ru" ? "ru" : nav === "uz" ? "uz" : "en");
+  lang = (q && T[q]) ? q : saved || (nav === "ru" ? "ru" : nav === "uz" ? "uz" : "en");
 } catch (e) {}
-render(start);
+
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; renderStatic(); }));
+$("#year").textContent = new Date().getFullYear();
+renderStatic();
+show(0, true);
+startAuto();
+$("#phone").addEventListener("mouseenter", stopAuto);
+$("#phone").addEventListener("mouseleave", startAuto);
+tilt();
+addEventListener("scroll", () => document.querySelector(".top").classList.toggle("scrolled", scrollY > 40), { passive: true });
+
+/* icons in static links */
+document.querySelectorAll(".elsewhere a").forEach((a) => {
+  const k = a.textContent.trim().toLowerCase();
+  if (ICONS[k] || k === "linkedin") a.insertAdjacentHTML("afterbegin", icon(k));
+});
