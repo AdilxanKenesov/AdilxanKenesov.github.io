@@ -34,7 +34,7 @@ const T = {
     full_cv: "Full CV (PDF)",
     my_part: "My part",
     role_team: "team project",
-    caption: (a) => `<b>${a.name}</b>: ${a.cap.en}`,
+    caption: (a) => `<b>${a.name}</b>${a.native ? ' <span class="kt">Kotlin</span>' : ' <span class="ft">Flutter</span>'} ${a.cap.en}`,
   },
   uz: {
     skip: "Asosiy qismga oʻtish",
@@ -55,7 +55,7 @@ const T = {
     full_cv: "Toʻliq CV (PDF)",
     my_part: "Mening hissam",
     role_team: "jamoaviy loyiha",
-    caption: (a) => `<b>${a.name}</b>: ${a.cap.uz}`,
+    caption: (a) => `<b>${a.name}</b>${a.native ? ' <span class="kt">Kotlin</span>' : ' <span class="ft">Flutter</span>'} ${a.cap.uz}`,
   },
   ru: {
     skip: "Перейти к содержанию",
@@ -76,7 +76,7 @@ const T = {
     full_cv: "Полное CV (PDF)",
     my_part: "Моя часть",
     role_team: "командный проект",
-    caption: (a) => `<b>${a.name}</b>: ${a.cap.ru}`,
+    caption: (a) => `<b>${a.name}</b>${a.native ? ' <span class="kt">Kotlin</span>' : ' <span class="ft">Flutter</span>'} ${a.cap.ru}`,
   },
 };
 
@@ -134,6 +134,18 @@ const APPS = [
   },
 ];
 
+const NATIVE_PHONE = [
+  { id: "puzzle", name: "Jungle 15 Puzzle", img: "assets/apps/puzzle.webp", native: true,
+    cap: { en: "sliding puzzle with a world leaderboard on Firestore.", uz: "Firestore’da jahon reytingi bor boshqotirma.", ru: "пятнашки с мировым рейтингом на Firestore." } },
+  { id: "neon", name: "Neon 2048", img: "assets/apps/neon.webp", native: true,
+    cap: { en: "the 2048 puzzle in neon, with undo and autosave.", uz: "neon uslubidagi 2048, bekor qilish va avtosaqlash bilan.", ru: "2048 в неоне, с отменой хода и автосохранением." } },
+  { id: "hydro", name: "Hydro", img: "assets/apps/hydro.webp", native: true,
+    cap: { en: "water reminders, streaks and a home-screen widget.", uz: "suv eslatmalari, ketma-ketlik va bosh ekran vidjeti.", ru: "напоминания о воде, серии и виджет на главном экране." } },
+  { id: "lingua", name: "LinguaQuiz", img: "assets/apps/lingua.webp", native: true,
+    cap: { en: "English with pictures: 10 levels, fully offline.", uz: "rasmli ingliz tili: 10 daraja, toʻliq oflayn.", ru: "английский с картинками: 10 уровней, полностью офлайн." } },
+];
+const PHONE = [...APPS, ...NATIVE_PHONE];
+
 /* phone screens — mock UIs in each app's own language */
 const SCREENS = {
   xalq: (a) => `
@@ -169,6 +181,42 @@ const SCREENS = {
       <div class="price">$42 000</div><div>3 xonali · Nukus</div></div>
     <div class="bubble w" style="--n:2">Markazga yaqin 2 xonali uy bormi?</div>
     <div class="bubble me w" style="--n:3;background:#2f6bff">🎙 0:04</div>`,
+  puzzle: (a) => `
+    <div class="jungle"></div>
+    <div class="pz-title w" style="--n:0">PUZZLE<b>15</b></div>
+    <div class="pz-board w" style="--n:1">
+      ${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,""].map((v) =>
+        v === "" ? '<i class="gap"></i>' : `<i class="${v === 15 ? "slide" : ""}">${v}</i>`).join("")}
+    </div>
+    <div class="pz-stats w" style="--n:2"><span>⭐⭐⭐</span><span>Moves 42</span></div>
+    <div class="pz-play w" style="--n:3">PLAY</div>`,
+  neon: (a) => `
+    <div class="neon-bg"></div>
+    <div class="nn-head w" style="--n:0"><div class="nn-logo"><i>2</i><i>0</i><i>4</i><i>8</i></div>
+      <div class="nn-score"><span>SCORE<b>2 048</b></span><span>BEST<b>8 192</b></span></div></div>
+    <div class="nn-board w" style="--n:1">
+      ${[2,0,4,0, 0,8,16,0, 4,32,64,2, 128,256,512,"1K"].map((v, i) =>
+        v ? `<i class="${i === 14 ? "merge" : ""}" data-v="${v}">${v}</i>` : "<i></i>").join("")}
+    </div>
+    <div class="nn-hint w" style="--n:2">Swipe to merge ✦</div>`,
+  hydro: (a) => `
+    <div class="hy-hello w" style="--n:0"><span>Monday</span><b>Good afternoon</b></div>
+    <div class="hy-card w" style="--n:1">
+      <div><span>TODAY</span><b>1,500 ml</b><small>of 2,500 ml</small><em>60%</em></div>
+      <div class="glass"><div class="water"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M0 10 Q15 0 30 10 T60 10 T90 10 T120 10 V20 H0Z"/></svg></div></div>
+    </div>
+    <div class="hy-quick w" style="--n:2"><i>+100</i><i>+200</i><i class="on">+250</i><i>+500</i></div>
+    <div class="hy-streak w" style="--n:3"><b>🔥 13-day streak</b><div>${"MTWTFSS".split("").map((d, i) => `<span class="${i < 6 ? "ok" : ""}">${i < 6 ? "✓" : ""}</span>`).join("")}</div></div>
+    <div class="hy-fab w" style="--n:4">+</div>`,
+  lingua: (a) => `
+    <div class="lq-top w" style="--n:0"><span class="flag">🇬🇧</span><div><b>Welcome!</b><small>Progress: 1/10</small></div></div>
+    <div class="lq-h w" style="--n:1">Learn English Daily</div>
+    <div class="lq-grid w" style="--n:2">
+      <div class="lv" style="background:linear-gradient(160deg,#ff8a6b,#ff5a5f)"><span>🍎🍌</span><b>Level 1</b><small>Fruits</small></div>
+      <div class="lv lock" style="background:linear-gradient(160deg,#1f5c4b,#123c33)"><span>🔒</span><b>Level 2</b><small>Animals</small></div>
+      <div class="lv lock" style="background:linear-gradient(160deg,#2e3768,#1d2348)"><span>🔒</span><b>Level 3</b><small>Home</small></div>
+      <div class="lv lock" style="background:linear-gradient(160deg,#6b3d78,#4a2756)"><span>🔒</span><b>Level 4</b><small>Family</small></div>
+    </div>`,
 };
 
 /* ---------------- other projects ---------------- */
@@ -272,35 +320,58 @@ function renderStatic() {
     `<li><span class="place">1st</span><h3>${h}</h3><p>${p}</p></li>`).join("");
   if (lang !== "en") $("#wins").querySelectorAll(".place").forEach((e) => { e.textContent = lang === "uz" ? "1-oʻrin" : "1-е"; e.style.fontSize = "18px"; });
 
-  $("#switch").innerHTML = APPS.map((a, i) =>
-    `<button role="tab" aria-selected="${i === current}" data-k="${i}"><img src="${a.img}" alt="">${a.name}</button>`).join("");
+  $("#switch").innerHTML = PHONE.map((a, i) =>
+    `<button role="tab" aria-selected="${i === current}" aria-label="${a.name}" title="${a.name}" data-k="${i}"><img src="${a.img}" alt=""><span>${a.name}</span></button>`).join("");
   $("#switch").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { userTook = true; stopAuto(); show(+b.dataset.k); }));
-  $("#caption").innerHTML = t.caption(APPS[current]);
+  $("#caption").innerHTML = t.caption(PHONE[current]);
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 
 function show(i, first = false) {
   current = i;
-  const a = APPS[i];
+  const a = PHONE[i];
   const screen = $("#screen");
+  screen.dataset.app = a.id;
   screen.innerHTML = `<div class="app">${SCREENS[a.id](a)}</div>`;
   const app = screen.firstElementChild;
   void app.offsetWidth;
   app.classList.add("on");
   $("#switch").querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
   $("#caption").innerHTML = T[lang].caption(a);
+  orbit(i);
   if (!reduceMotion) {
     const sw = $("#sweep"); sw.classList.remove("go"); void sw.offsetWidth; sw.classList.add("go");
-    if (!first) { const tag = $("#reloadTag"); tag.classList.remove("show"); void tag.offsetWidth; tag.classList.add("show"); }
+    if (!first) { screen.classList.remove("flip"); void screen.offsetWidth; screen.classList.add("flip"); }
+    if (!first && !a.native) { const tag = $("#reloadTag"); tag.classList.remove("show"); void tag.offsetWidth; tag.classList.add("show"); }
   }
 }
 
 function startAuto() {
   if (reduceMotion || userTook) return;
   stopAuto();
-  timer = setInterval(() => show((current + 1) % APPS.length), 5200);
+  timer = setInterval(() => show((current + 1) % PHONE.length), 5200);
 }
 function stopAuto() { clearInterval(timer); timer = null; }
+
+/* 3D icons floating around the phone: apps not on screen */
+function orbit(i) {
+  const others = PHONE.filter((_, k) => k !== i).slice(0, 5);
+  $("#orbit").innerHTML = others.map((a, k) => `<img src="${a.img}" alt="" style="--k:${k}">`).join("");
+}
+
+/* 3D tilt on app icons in the lists */
+function iconTilt() {
+  if (reduceMotion || !matchMedia("(pointer: fine)").matches) return;
+  document.addEventListener("pointermove", (e) => {
+    const img = e.target.closest(".ship > img, .other .ic");
+    document.querySelectorAll(".tilted").forEach((el) => { if (el !== img) { el.style.transform = ""; el.classList.remove("tilted"); } });
+    if (!img) return;
+    const r = img.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    img.classList.add("tilted");
+    img.style.transform = `perspective(300px) rotateY(${x * 28}deg) rotateX(${-y * 28}deg) translateZ(14px) scale(1.06)`;
+  });
+}
 
 /* subtle tilt toward the pointer */
 function tilt() {
@@ -312,8 +383,9 @@ function tilt() {
     const x = (e.clientX - r.left) / r.width - .5;
     const y = (e.clientY - r.top) / r.height - .5;
     phone.style.transform = `rotateY(${-10 + x * 16}deg) rotateX(${4 - y * 10}deg)`;
+    const o = $("#orbit"); o.style.setProperty("--px", `${x * 30}px`); o.style.setProperty("--py", `${y * 30}px`);
   });
-  hero.addEventListener("pointerleave", () => { phone.style.transform = ""; });
+  hero.addEventListener("pointerleave", () => { phone.style.transform = ""; const o = $("#orbit"); o.style.setProperty("--px", "0px"); o.style.setProperty("--py", "0px"); });
 }
 
 /* ---------------- boot ---------------- */
@@ -332,6 +404,7 @@ startAuto();
 $("#phone").addEventListener("mouseenter", stopAuto);
 $("#phone").addEventListener("mouseleave", startAuto);
 tilt();
+iconTilt();
 addEventListener("scroll", () => document.querySelector(".top").classList.toggle("scrolled", scrollY > 40), { passive: true });
 
 /* icons in static links */
