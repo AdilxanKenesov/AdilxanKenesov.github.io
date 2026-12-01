@@ -260,13 +260,13 @@ const PATH = {
 const WINS = {
   en: [["InnovAItion Hack 2025, “Best Website”", "Cup of the Chairman of the Supreme Council of Karakalpakstan, with IT Park Karakalpakstan. Nov 2025."],
        ["Angel Connect hackathon", "AI hackathon by IT Park “AI LAB”, ProBusiness club and U-Enter, March 2025, 36 teams. Our team TechDiff built smart-camera customer traffic analytics for retail."],
-       ["“Zamonaviy kasblar”, “Best Website”", "Karakalpakstan stage of the Five Initiatives Olympiad, 2026. Advanced to the national stage."]],
+       ["“Zamonaviy kasblar”, “Best Website”", "Karakalpakstan stage of the Five Initiatives Olympiad, November 2026. Advanced to the national stage."]],
   uz: [["InnovAItion Hack 2025, “Eng yaxshi veb-sayt”", "Qoraqalpogʻiston Respublikasi Joqarǵı Keńesi Raisi kubogi, IT Park Karakalpakstan bilan. 2025-yil noyabr."],
        ["Angel Connect hakatoni", "IT Park “AI LAB”, ProBusiness klubi va U-Enter tomonidan oʻtkazilgan AI hakaton, 2025-yil mart, 36 jamoa. TechDiff jamoamiz chakana savdo uchun aqlli kamera orqali xaridorlar oqimini tahlil qiluvchi yechim yaratdi."],
-       ["“Zamonaviy kasblar”, “Eng yaxshi veb-sayt”", "Besh tashabbus olimpiadasining Qoraqalpogʻiston bosqichi, 2026. Respublika bosqichiga chiqdi."]],
+       ["“Zamonaviy kasblar”, “Eng yaxshi veb-sayt”", "Besh tashabbus olimpiadasining Qoraqalpogʻiston bosqichi, 2026-yil noyabr. Respublika bosqichiga chiqdi."]],
   ru: [["InnovAItion Hack 2025, «Лучший веб-сайт»", "Кубок Председателя Жокаргы Кенеса Республики Каракалпакстан, совместно с IT Park Karakalpakstan. Ноябрь 2025."],
        ["Хакатон Angel Connect", "AI-хакатон от IT Park «AI LAB», клуба ProBusiness и U-Enter, март 2025, 36 команд. Наша команда TechDiff сделала аналитику потока покупателей с умной камерой для ритейла."],
-       ["«Zamonaviy kasblar», «Лучший веб-сайт»", "Этап Республики Каракалпакстан олимпиады «Пять инициатив», 2026. Прошёл на республиканский этап."]],
+       ["«Zamonaviy kasblar», «Лучший веб-сайт»", "Этап Республики Каракалпакстан олимпиады «Пять инициатив», ноябрь 2026. Прошёл на республиканский этап."]],
 };
 
 /* ---------------- render ---------------- */
