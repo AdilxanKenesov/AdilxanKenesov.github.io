@@ -245,15 +245,15 @@ TOOLS.ru = TOOLS.en.map((r, i) => [r[0], ["Flutter", "Архитектура", "
 const PATH = {
   en: [["Oct 2025 – now", "Mobile Developer (Flutter), Data Business Center", "Nukus, freelance. 4 Flutter and 4 Kotlin apps released; shared Flutter foundation for the team’s apps.", true],
        ["2025 – 2026", "GITA IT Academy, Tashkent", "Mobile development course: native Android and Flutter."],
-       ["2024 – 2025", "PDP University", "Flutter development. Built a tablet app for the university cafeteria with Google ML Kit."],
+       ["2024 – 2025", "PDP University", "Software Engineering, Flutter track. Left before graduating to work on commercial apps. Built a tablet app for the university cafeteria with Google ML Kit."],
        ["2020 – 2024", "Tashkent University of Information Technologies", "B.Sc. in Computer Engineering."]],
   uz: [["2025-yil oktabr – hozir", "Mobil dasturchi (Flutter), Data Business Center", "Nukus, freelance. 4 ta Flutter va 4 ta Kotlin ilova chiqardim; jamoa ilovalari uchun umumiy Flutter asosini yaratdim.", true],
        ["2025 – 2026", "GITA IT Academy, Toshkent", "Mobil dasturlash kursi: native Android va Flutter."],
-       ["2024 – 2025", "PDP University", "Flutter dasturlash. Universitet oshxonasi uchun Google ML Kit asosida planshet ilova yaratdim."],
+       ["2024 – 2025", "PDP University", "Dasturiy injiniring, Flutter yoʻnalishi. Tijoriy ilovalarda ishlash uchun tamomlamasdan ketganman. Universitet oshxonasi uchun Google ML Kit asosida planshet ilova yaratdim."],
        ["2020 – 2024", "Toshkent axborot texnologiyalari universiteti", "Kompyuter injiniringi, bakalavr."]],
   ru: [["окт. 2025 – сейчас", "Мобильный разработчик (Flutter), Data Business Center", "Нукус, фриланс. Выпустил 4 приложения на Flutter и 4 на Kotlin; общая Flutter-основа для приложений команды.", true],
        ["2025 – 2026", "GITA IT Academy, Ташкент", "Курс мобильной разработки: нативный Android и Flutter."],
-       ["2024 – 2025", "PDP University", "Flutter-разработка. Сделал планшетное приложение для университетской столовой на Google ML Kit."],
+       ["2024 – 2025", "PDP University", "Программная инженерия, Flutter-направление. Ушёл до выпуска, чтобы работать над коммерческими приложениями. Сделал планшетное приложение для университетской столовой на Google ML Kit."],
        ["2020 – 2024", "Ташкентский университет информационных технологий", "Бакалавр, компьютерная инженерия."]],
 };
 
